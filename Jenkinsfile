@@ -2,13 +2,7 @@
 pipeline {
     agent any
 
-    tools {
-        jdk 'JDK-21'
-        maven 'Maven-3.10'
-    }
-
     stages {
-
         stage('Git Checkout') {
             steps {
                 git branch: 'main',
@@ -26,12 +20,6 @@ pipeline {
             steps {
                 bat 'mvn test'
             }
-            post {
-                always {
-                    junit testResults: '**/target/surefire-reports/*.xml',
-                          allowEmptyResults: true
-                }
-            }
         }
 
         stage('Package') {
@@ -40,15 +28,12 @@ pipeline {
             }
         }
 
-      stage('SonarQube Analysis') {
-    steps {
-        withSonarQubeEnv('SonarQube') {
-            bat '''
-            mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar ^
-            -Dsonar.projectKey=MavenHelloWorld ^
-            -Dsonar.projectName=MavenHelloWorld
-            '''
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar -Dsonar.projectKey=MavenHelloWorld'
+                }
+            }
         }
     }
-}
 }
