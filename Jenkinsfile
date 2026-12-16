@@ -40,16 +40,15 @@ pipeline {
             }
         }
 
-        stage('SonarQube Analysis') {
-            steps {
-                withSonarQubeEnv('SonarQube') {
-                    bat '''
-                    mvn sonar:sonar ^
-                    -Dsonar.projectKey=MavenHelloWorld ^
-                    -Dsonar.projectName=MavenHelloWorld
-                    '''
-                }
-            }
+      stage('SonarQube Analysis') {
+    steps {
+        withSonarQubeEnv('SonarQube') {
+            bat '''
+            mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar ^
+            -Dsonar.projectKey=MavenHelloWorld ^
+            -Dsonar.projectName=MavenHelloWorld
+            '''
         }
     }
+}
 }
